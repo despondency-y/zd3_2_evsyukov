@@ -36,10 +36,10 @@ class QuestRecycler(val context: Context, val list: ArrayList<Quests>) :
         holder.title.text = item.title
         holder.descr.text = item.text
 
-        // Загружаем постер фильма по ссылке через Glide
+
         Glide.with(context).load(item.image).into(holder.imageView)
 
-        // При нажатии на "Details" открываем фрагмент с информацией о фильме
+
         holder.details.setOnClickListener {
             (context as QuestsActivity).openMovieFragment(item)
         }

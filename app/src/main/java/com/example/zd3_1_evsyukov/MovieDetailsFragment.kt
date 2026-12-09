@@ -22,7 +22,7 @@ class MovieDetailsFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_movie_details, container, false)
 
         val imdbId = arguments?.getString("imdbID")
-        val apiKey = arguments?.getString("apiKey")
+
         val title = arguments?.getString("title")
         val poster = arguments?.getString("poster")
 
@@ -36,7 +36,7 @@ class MovieDetailsFragment : Fragment() {
         Glide.with(this).load(poster).into(posterView)
 
 
-        val url = "https://omdbapi.com" + apiKey + "&i=" + imdbId
+        val url = "https://omdbapi.com" + "/?apikey=380e4498&i=" + imdbId
 
         val request = JsonObjectRequest(Request.Method.GET, url, null,
             { response ->

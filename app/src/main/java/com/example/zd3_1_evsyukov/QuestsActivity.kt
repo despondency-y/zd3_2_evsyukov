@@ -16,7 +16,7 @@ import com.android.volley.toolbox.Volley
 
 class QuestsActivity : FragmentActivity() {
 
-    val API_KEY = "ТВОЙ_КЛЮЧ_OMDB"
+
     lateinit var rec: RecyclerView
     val allMovies = ArrayList<Quests>()
 
@@ -33,13 +33,13 @@ class QuestsActivity : FragmentActivity() {
         val btnHorror: Button = findViewById(R.id.ch_horror)
         val searchInput: EditText = findViewById(R.id.search_input)
 
-        // Переключение каналов (жанров)
+
         btnAction.setOnClickListener { loadMovies("Action") }
         btnComedy.setOnClickListener { loadMovies("Comedy") }
         btnDrama.setOnClickListener { loadMovies("Drama") }
         btnHorror.setOnClickListener { loadMovies("Horror") }
 
-        // Поиск по названию фильма из загруженного списка
+
         searchInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -56,13 +56,13 @@ class QuestsActivity : FragmentActivity() {
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        // При открытии экрана загружаем первый канал
+
         loadMovies("Action")
     }
 
-    // Загрузка фильмов с OMDb API по жанру
+
     fun loadMovies(genre: String) {
-        val url = "https://omdbapi.com" + API_KEY + "&s=" + genre
+        val url = "https://omdbapi.com" + "/?apikey=380e4498&s=" + genre
 
         val request = JsonObjectRequest(Request.Method.GET, url, null,
             { response ->
@@ -88,14 +88,14 @@ class QuestsActivity : FragmentActivity() {
         Volley.newRequestQueue(this).add(request)
     }
 
-    // Открытие фрагмента с информацией о фильме
+
     fun openMovieFragment(movie: Quests) {
         val container = findViewById<View>(R.id.fragment_container)
         container.visibility = View.VISIBLE
 
         val bundle = Bundle()
         bundle.putString("imdbID", movie.imdbID)
-        bundle.putString("apiKey", API_KEY)
+
         bundle.putString("title", movie.title)
         bundle.putString("poster", movie.image)
 
